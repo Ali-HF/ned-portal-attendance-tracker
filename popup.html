@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NED Attendance & Bunk Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-window">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="crest-badge">NED</span>
+        <div class="header-titles">
+          <h1>Attendance & Bunk Tracker</h1>
+          <p>Undergraduate Student Portal</p>
+        </div>
+      </div>
+      <span class="threshold-pill">Target: 75%</span>
+    </header>
+
+    <!-- Sync status strip -->
+    <div class="status-strip">
+      <div class="sync-info">
+        <span class="dot active" id="sync-dot"></span>
+        <span id="sync-text">Synced from NED Portal</span>
+      </div>
+      <label class="btn-upload-label" title="Upload Attendance PDF directly">
+        Upload PDF
+        <input type="file" id="pdf-upload-input" accept=".pdf" style="display: none;">
+      </label>
+    </div>
+
+    <!-- Overall Aggregate Banner -->
+    <div class="summary-grid">
+      <div class="metric-card">
+        <div class="metric-label">Aggregate Attendance</div>
+        <div class="metric-val" id="overall-pct">--%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Attended / Held</div>
+        <div class="metric-val" id="overall-fraction">-- / --</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" id="skips-label">Safe Bunks</div>
+        <div class="metric-val" id="overall-skips">--</div>
+      </div>
+    </div>
+
+    <!-- Courses Table Section -->
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Course Code</th>
+            <th style="text-align: center;">Theory</th>
+            <th style="text-align: center;">Practical</th>
+            <th style="text-align: right;">Total %</th>
+            <th style="text-align: right;">75% Status</th>
+          </tr>
+        </thead>
+        <tbody id="courses-tbody">
+          <tr>
+            <td colspan="5" class="empty-state">
+              No attendance data synced yet.<br>
+              <small>Open your portal or click 'Upload PDF' above.</small>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- What-If Simulator -->
+    <div class="simulator-box">
+      <div class="sim-header">
+        <span>Quick "What-If" Calculator</span>
+        <span class="sim-sub">Simulate custom bunks</span>
+      </div>
+      <div class="sim-inputs">
+        <div class="sim-group">
+          <label>Total Held</label>
+          <input type="number" id="sim-held" min="1" value="0">
+        </div>
+        <div class="sim-group">
+          <label>Attended</label>
+          <input type="number" id="sim-attended" min="0" value="0">
+        </div>
+        <div class="sim-group">
+          <label>Target %</label>
+          <input type="number" id="sim-target" min="50" max="100" value="75">
+        </div>
+      </div>
+      <div class="sim-output" id="sim-output">
+        Enter numbers above to see how many classes you can skip.
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <a href="https://pl.neduet.edu.pk/" target="_blank" class="footer-link">Open NED Portal (pl.neduet.edu.pk)</a>
+      <span class="footer-note">NEDUET Attendance Assistant</span>
+    </footer>
+  </div>
+
+  <script src="pdf.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

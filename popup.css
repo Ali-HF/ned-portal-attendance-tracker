@@ -1,0 +1,363 @@
+/* NED University Official Academic Theme for Toolbar Popup */
+:root {
+  --ned-primary: #7b1113;
+  --ned-primary-dark: #5e0c0e;
+  --ned-primary-light: #991b1e;
+  --ned-surface: #ffffff;
+  --ned-surface-subtle: #f8fafc;
+  --ned-border: #e2e8f0;
+  --ned-border-subtle: #cbd5e1;
+  --ned-text-main: #0f172a;
+  --ned-text-muted: #64748b;
+  --ned-green: #15803d;
+  --ned-green-bg: #dcfce7;
+  --ned-red: #b91c1c;
+  --ned-red-bg: #fee2e2;
+  --ned-amber: #b45309;
+  --ned-amber-bg: #fef3c7;
+  --ned-font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--ned-font);
+}
+
+body {
+  width: 530px;
+  background-color: var(--ned-surface);
+  color: var(--ned-text-main);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.popup-window {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(180deg, var(--ned-primary-light) 0%, var(--ned-primary) 100%);
+  color: #ffffff;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ned-primary-dark);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.crest-badge {
+  background: #ffffff;
+  color: var(--ned-primary);
+  font-weight: 800;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.header-titles h1 {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.header-titles p {
+  font-size: 10.5px;
+  opacity: 0.88;
+}
+
+.threshold-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Status Strip */
+.status-strip {
+  background: #f1f5f9;
+  border-bottom: 1px solid var(--ned-border);
+  padding: 6px 14px;
+  font-size: 11px;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sync-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.dot.active {
+  background: #16a34a;
+}
+
+.btn-upload-label {
+  background: #ffffff;
+  border: 1px solid var(--ned-border-subtle);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-upload-label:hover {
+  background: #f8fafc;
+  border-color: var(--ned-primary);
+  color: var(--ned-primary);
+}
+
+/* Summary Grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--ned-surface-subtle);
+  border-bottom: 1px solid var(--ned-border);
+  padding: 10px 14px;
+  gap: 8px;
+}
+
+.metric-card {
+  background: #ffffff;
+  border: 1px solid var(--ned-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ned-text-muted);
+  letter-spacing: 0.4px;
+}
+
+.metric-val {
+  font-size: 17px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+/* Table */
+.table-wrapper {
+  max-height: 250px;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 8px 14px;
+}
+
+.table-wrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.data-table th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  padding: 7px 10px;
+  border-bottom: 2px solid var(--ned-border-subtle);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.data-table tr:hover {
+  background: #f8fafc;
+}
+
+.c-code {
+  font-weight: 700;
+  color: var(--ned-primary);
+  font-size: 11.5px;
+  display: block;
+}
+
+.c-cred {
+  font-size: 10px;
+  color: #64748b;
+  display: block;
+}
+
+.mini-progress {
+  width: 65px;
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  margin-top: 3px;
+  overflow: hidden;
+}
+
+.mini-bar {
+  height: 100%;
+}
+
+.pct-cell {
+  font-weight: 800;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* Status Badges */
+.pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill-safe {
+  background: var(--ned-green-bg);
+  color: var(--ned-green);
+  border: 1px solid #bbf7d0;
+}
+
+.pill-danger {
+  background: var(--ned-red-bg);
+  color: var(--ned-red);
+  border: 1px solid #fecaca;
+}
+
+.pill-edge {
+  background: var(--ned-amber-bg);
+  color: var(--ned-amber);
+  border: 1px solid #fde68a;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px 10px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Simulator */
+.simulator-box {
+  background: #ffffff;
+  border-top: 1px solid var(--ned-border);
+  padding: 10px 14px;
+}
+
+.sim-header {
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #334155;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sim-sub {
+  font-size: 10px;
+  color: #64748b;
+  font-weight: normal;
+}
+
+.sim-inputs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.sim-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.sim-group label {
+  font-size: 9.5px;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.sim-group input {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  color: #0f172a;
+}
+
+.sim-output {
+  font-size: 11.5px;
+  margin-top: 6px;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+/* Footer */
+.footer {
+  padding: 7px 14px;
+  background: #f1f5f9;
+  border-top: 1px solid var(--ned-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+}
+
+.footer-link {
+  color: var(--ned-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+.footer-note {
+  color: #94a3b8;
+}

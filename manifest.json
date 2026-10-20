@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "NED Portal Attendance & Bunk Tracker",
+  "version": "1.2.0",
+  "description": "Automatically detects and parses your NED Portal attendance PDF, showing skippable classes (75% limit) in a draggable, resizable, collapsible widget matching NED's official portal design.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*/*",
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pdf.worker.min.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://pl.neduet.edu.pk/*",
+        "*://*.neduet.edu.pk/*",
+        "http://*/*",
+        "https://*/*",
+        "file://*/*"
+      ],
+      "css": [
+        "widget.css"
+      ],
+      "js": [
+        "pdf.min.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
