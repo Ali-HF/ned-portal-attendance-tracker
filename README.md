@@ -97,6 +97,20 @@ To preview how the widget functions without logging into the live portal:
 
 ---
 
+## Project Structure
+
+```text
+├── manifest.json        # Chrome Extension Manifest V3 config
+├── content.js           # Portal DOM parser & floating widget injector
+├── widget.css           # Injected widget styles
+├── popup.html / .js / .css  # Extension toolbar popup
+├── pdf.min.js / pdf.worker.min.js  # Client-side attendance PDF parsing
+├── test_portal.html     # Local portal HTML fixture for testing
+└── icons/               # Extension icons (16, 48, 128 px)
+```
+
+---
+
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
